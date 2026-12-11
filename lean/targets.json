@@ -16,7 +16,7 @@
         "en": {
           "statement": "For every $n\\in\\mathbb N$, is the sequence $m\\mapsto\\varepsilon_1(n,m)$ on the integers $m>n+1$ weakly unimodal? Equivalently, for every $n$, does some integer $m_0\\ge n+2$ make the sequence nondecreasing for $n+2\\le m\\le m_0$ and nonincreasing for $m\\ge m_0$?",
           "title": "Erdős’s question on unimodality of the one-divisor interval density",
-          "value": "The question asks whether increasing the upper endpoint of a divisor interval makes the density of integers with exactly one divisor rise to a single mode and then fall."
+          "value": "The question asks whether, for every lower endpoint, the density of integers with exactly one divisor in the open interval is nondecreasing up to some upper endpoint and nonincreasing thereafter."
         },
         "zh": {
           "statement": "对每个 $n\\in\\mathbb N$，数列 $m\\mapsto\\varepsilon_1(n,m)$ 在整数 $m>n+1$ 上是否弱单峰？等价地，对每个 $n$，是否存在整数 $m_0\\ge n+2$，使数列在 $n+2\\le m\\le m_0$ 上单调不减，在 $m\\ge m_0$ 上单调不增？",
@@ -31,8 +31,8 @@
         "locator": "Astérisque 61, printed page seventy-eight, the question about unimodality as the upper endpoint increases.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the question in 1979. Gérald Tenenbaum recorded its open status in 2013. Stijn Cambie disproved the conjecture in 2025. Trureturing formalized a counterexample with lower endpoint two.",
-        "revision": "a87b406fd4b42ac3b7861dab0180ea66439ad28a",
-        "sha256": "c0a60cbb4226c6be95e3d0fa1c8c318cd60136bcc2c3994dc371aaeab16bf545"
+        "revision": "120f3fa0b22bdb28d3e2e83ea6287156e9417806",
+        "sha256": "726fe49be69349cb06449d7d8804ee7f2ee775389a4a252f178657a043d79201"
       },
       "state": "preparing",
       "target_digest": "3bbd8d28ad05d001a886bf372a9e96ee027791360e67501b47110b75605a3a2b"
