@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-164946-B15B-ErdosOneDivisorIntervalDensityUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\in\\mathbb N$, is the sequence $m\\mapsto\\varepsilon_1(n,m)$ on the integers $m>n+1$ weakly unimodal? Equivalently, for every $n$, does some integer $m_0\\ge n+2$ make the sequence nondecreasing for $n+2\\le m\\le m_0$ and nonincreasing for $m\\ge m_0$?",
+          "title": "Erdős’s question on unimodality of the one-divisor interval density",
+          "value": "The question asks whether increasing the upper endpoint of a divisor interval makes the density of integers with exactly one divisor rise to a single mode and then fall."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\mathbb N$，数列 $m\\mapsto\\varepsilon_1(n,m)$ 在整数 $m>n+1$ 上是否弱单峰？等价地，对每个 $n$，是否存在整数 $m_0\\ge n+2$，使数列在 $n+2\\le m\\le m_0$ 上单调不减，在 $m\\ge m_0$ 上单调不增？",
+          "title": "厄尔德什关于区间内恰有一个约数的自然密度的单峰性问题",
+          "value": "这个问题询问，逐步提高约数区间的上端点时，恰有一个约数落在区间内的整数所占比例是否总是先单调不减，再单调不增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Astérisque 61, printed page seventy-eight, the question about unimodality as the upper endpoint increases.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in 1979. Gérald Tenenbaum recorded its open status in 2013. Stijn Cambie disproved the conjecture in 2025. Trureturing formalized a counterexample with lower endpoint two.",
+        "revision": "a87b406fd4b42ac3b7861dab0180ea66439ad28a",
+        "sha256": "c0a60cbb4226c6be95e3d0fa1c8c318cd60136bcc2c3994dc371aaeab16bf545"
+      },
+      "state": "preparing",
+      "target_digest": "3bbd8d28ad05d001a886bf372a9e96ee027791360e67501b47110b75605a3a2b"
+    }
+  }
 }
