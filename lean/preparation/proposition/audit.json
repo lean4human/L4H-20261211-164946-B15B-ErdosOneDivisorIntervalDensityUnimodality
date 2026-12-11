@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equalities at either endpoint exclude that divisor. If the open interval contains no integer, the existence part of the predicate is false.",
+      "clause": "unique-divisor",
+      "conclusion": "The predicate selects precisely those numbers with one eligible divisor, as stated by Erdős and the manuscript.",
+      "definitions": "Eligibility combines natural-number divisibility with two strict comparisons against the interval endpoints.",
+      "dependencies": "The implementation uses natural-number order, divisibility and the standard existence and uniqueness quantifier from Lean.",
+      "hypotheses": "The endpoints and the tested number are natural numbers in Lean, and any eligible divisor is positive because it strictly exceeds the natural lower endpoint.",
+      "nonvacuity": "When the upper endpoint is two above the lower endpoint, multiples of the intervening integer satisfy the predicate.",
+      "quantifiers": "For each pair of natural endpoints and each tested number, Lean requires exactly one eligible divisor through an existence and uniqueness quantifier.",
+      "scope_and_credit": "The exactly-one-divisor event is defined by Erdős on printed page seventy-eight of his 1979 Astérisque article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Switching prefixes can change membership at zero and at the cutoff, giving a net count change of at most one. The value at cutoff zero is irrelevant to the limit.",
+      "clause": "natural-density",
+      "conclusion": "The two normalized counts differ by at most the reciprocal of the cutoff, so their limits agree and represent the same natural density.",
+      "definitions": "Lean takes the cardinality of the event restricted to the prefix from zero to the predecessor of the cutoff, divided by the real cutoff.",
+      "dependencies": "The definition uses finite natural-number ranges, filtered cardinality, a real quotient and the usual real neighborhood limit.",
+      "hypotheses": "The manuscript takes positive integer cutoffs and counts from one. For positive cutoffs the two prefixes both have the specified number of terms.",
+      "nonvacuity": "Natural cutoffs are unbounded, and for each positive cutoff the denominator is a positive real number.",
+      "quantifiers": "For each fixed event and proposed real density, the cutoff ranges over the natural numbers and tends to infinity.",
+      "scope_and_credit": "Erdős’s density is represented by finite prefix proportions. The manuscript makes the normalization explicit for the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty divisor interval the event is empty, the least common multiple of the empty family is one, and the density is zero.",
+      "clause": "periodic-density",
+      "conclusion": "A periodic event with a positive period has density given by its count over one period divided by the period. The real limit is unique.",
+      "definitions": "Each eligible divisor divides the least common multiple of the open-interval integers, so adding that period preserves each divisibility test and the uniqueness event.",
+      "dependencies": "The target uses classical choice to select the unique limit. The fixed upstream proof establishes existence by a positive period and a finite cycle average.",
+      "hypotheses": "The open interval has finitely many eligible integers and they are positive, so their common multiple may be taken positive.",
+      "nonvacuity": "Every endpoint pair has a realized limit, so classical choice returns that density wherever the conjecture evaluates it.",
+      "quantifiers": "For every pair of natural endpoints there is a real limit of the normalized counts, with one chosen value for that pair.",
+      "scope_and_credit": "The periodic existence observation justifies the manuscript’s definition of the density from Erdős’s original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail starts where the open interval first has an eligible divisor. If the source uses positive lower endpoints, the added zero row is nonincreasing because divisor one is always eligible and further eligibility only shrinks the event.",
+      "clause": "universal-tail",
+      "conclusion": "The frozen declaration asserts the positive unimodality suggestion for all lower endpoints, so a single failed lower endpoint suffices to negate it.",
+      "definitions": "The function of the upper endpoint is exactly the density of the uniquely divisible event for the selected lower endpoint.",
+      "dependencies": "The target composes the density and tail-unimodality definitions using addition and the standard order on natural numbers.",
+      "hypotheses": "For integer upper endpoints, being greater than the lower endpoint plus one is equivalent to lying at or above the lower endpoint plus two.",
+      "nonvacuity": "Every natural lower endpoint produces an infinite tail whose first index is the lower endpoint plus two.",
+      "quantifiers": "The outer quantifier ranges over every natural lower endpoint. Each such endpoint supplies its own density function of the upper endpoint.",
+      "scope_and_credit": "The universal reading follows Erdős’s unqualified 1979 suggestion as the upper endpoint varies, as recorded in the fixed upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both pieces include the mode. A mode at the first index makes the first piece a singleton, whose required comparison is reflexive.",
+      "clause": "mode-and-monotonicity",
+      "conclusion": "The manuscript and Lean require weak nondecrease followed by weak nonincrease, with a shared mode and equal consecutive values allowed.",
+      "definitions": "On the left the value at the earlier index is at most the value at the later index. On the right the later value is at most the earlier value.",
+      "dependencies": "The two branches use the usual natural order on indices and the weak real order on density values.",
+      "hypotheses": "The mode lies at or above the start of the tail. Left indices lie from the start through the mode, and right indices lie from the mode onward.",
+      "nonvacuity": "Both pieces contain the mode, with the right side extending through arbitrarily large upper endpoints.",
+      "quantifiers": "For a fixed tail Lean requires one natural mode, then compares every ordered pair of indices on the left and every ordered pair on the right.",
+      "scope_and_credit": "The two comparisons express Erdős’s unimodality suggestion. His following maximum-location question asks to identify the maximizing upper endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A plateau is permitted and the mode may be the first index. Each displayed inequality includes its intended endpoints.",
+      "clause": "chinese-statement",
+      "conclusion": "The Chinese wording gives a nondecreasing segment through the mode and a nonincreasing tail beginning at that same mode.",
+      "definitions": "The Chinese statement calls the sequence weakly unimodal and immediately spells out both monotonicity conditions for the density function.",
+      "dependencies": "The Chinese statement uses the same open-interval density definition and natural-number indexing as the English manuscript and Lean.",
+      "hypotheses": "The Chinese expressions for the strict upper endpoint tail and the inclusive first index agree because all indices are integers.",
+      "nonvacuity": "The displayed constraints put the mode in an infinite tail that includes the first admissible upper endpoint.",
+      "quantifiers": "Both the Chinese statement and Lean put the natural lower endpoint quantifier outside the existence of an integer mode in its tail.",
+      "scope_and_credit": "This is the Chinese rendering of Paul Erdős’s unimodality question on printed page seventy-eight, with the following argmax question recorded separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2dc2ea1d7f6d93cf9931b5e420ba452642702bdcc26b7d482ebae0f19949aed4",
+  "repository": "lean4human/L4H-20261211-164946-B15B-ErdosOneDivisorIntervalDensityUnimodality",
+  "reviewer_operation": "site-review-P9jYWoMA8jLYSiIKfU1xFaMq846vxtsv4V-QAAoWWEU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed page seventy-eight, PDF page seven, Erdős defines the density by exactly one divisor strictly between the two endpoints, then asks whether that density is unimodular as the integer upper endpoint ranges above the lower endpoint plus one. The frozen manuscript and target preserve the divisor predicate, density, quantifier over lower endpoints and existence of a common mode for the two monotone pieces. The preceding estimate is background. The immediately following question asks where the maximum is attained and has its own source sentence.",
+  "source_digest": "726fe49be69349cb06449d7d8804ee7f2ee775389a4a252f178657a043d79201",
+  "target_id": "proposition"
+}

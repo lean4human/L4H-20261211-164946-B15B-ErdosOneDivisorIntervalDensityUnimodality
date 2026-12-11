@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n,m\\in\\mathbb N$, let $\\varepsilon_1(n,m)$ be the natural density of positive integers $N$ with exactly one positive divisor $d$ satisfying $n<d<m$. Both interval inequalities are strict.",
+      "id": "unique-divisor",
+      "lean_fragment": "def erdos1979ExactlyOneDivisorIn (n m N : ℕ) : Prop :=\n  ∃! d, n < d ∧ d < m ∧ d ∣ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density is the limit of the proportion of such $N$ among the integers from $1$ to $X$ as the positive integer $X$ tends to infinity.",
+      "id": "natural-density",
+      "lean_fragment": "def erdos1979HasDensity (A : Set ℕ) (delta : ℝ) : Prop := by\n  classical\n  exact Tendsto\n    (fun (N : ℕ) => (((Finset.range N).filter fun k => k ∈ A).card : ℝ) / (N : ℝ))\n    atTop (nhds delta)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This limit exists because the divisor condition is periodic with period equal to the least common multiple of the integers strictly between $n$ and $m$.",
+      "id": "periodic-density",
+      "lean_fragment": "noncomputable def erdos1979OneDivisorDensity (n m : ℕ) : ℝ :=\n  if h : ∃ delta, erdos1979HasDensity {N | erdos1979ExactlyOneDivisorIn n m N} delta then\n    h.choose\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\in\\mathbb N$, is the sequence $m\\mapsto\\varepsilon_1(n,m)$ on the integers $m>n+1$ weakly unimodal?",
+      "id": "universal-tail",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, erdos1979UnimodalFrom (fun m => erdos1979OneDivisorDensity n m) (n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every $n$, does some integer $m_0\\ge n+2$ make the sequence nondecreasing for $n+2\\le m\\le m_0$ and nonincreasing for $m\\ge m_0$?",
+      "id": "mode-and-monotonicity",
+      "lean_fragment": "def erdos1979UnimodalFrom (f : ℕ → ℝ) (lo : ℕ) : Prop :=\n  ∃ m0, lo ≤ m0 ∧\n    (∀ a b, lo ≤ a → a ≤ b → b ≤ m0 → f a ≤ f b) ∧\n    (∀ a b, m0 ≤ a → a ≤ b → f b ≤ f a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $n\\in\\mathbb N$，数列 $m\\mapsto\\varepsilon_1(n,m)$ 在整数 $m>n+1$ 上是否弱单峰？等价地，对每个 $n$，是否存在整数 $m_0\\ge n+2$，使数列在 $n+2\\le m\\le m_0$ 上单调不减，在 $m\\ge m_0$ 上单调不增？",
+      "id": "chinese-statement",
+      "lean_fragment": "def erdos1979UnimodalFrom (f : ℕ → ℝ) (lo : ℕ) : Prop :=\n  ∃ m0, lo ≤ m0 ∧\n    (∀ a b, lo ≤ a → a ≤ b → b ≤ m0 → f a ≤ f b) ∧\n    (∀ a b, m0 ≤ a → a ≤ b → f b ≤ f a)\n\n/-- Erdős's 1979 unimodality suggestion for the open interval. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, erdos1979UnimodalFrom (fun m => erdos1979OneDivisorDensity n m) (n + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-120f3fa0b22bdb28d3e2e83ea6287156e9417806",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement starts the upper endpoint two integers above the lower endpoint and asks for a weakly increasing segment followed by a weakly decreasing tail through a common mode.",
+      "credit": "Paul Erdős posed the question in 1979. Gérald Tenenbaum recorded its open status in 2013. Stijn Cambie gave a refutation in 2025. Trureturing formalized a strict valley at lower endpoint two.",
+      "motivation": "Erdős asked how the density of positive integers with exactly one divisor in an open interval changes as the upper endpoint moves and the lower endpoint stays fixed.",
+      "statement": "For every $n\\in\\mathbb N$, is the sequence $m\\mapsto\\varepsilon_1(n,m)$ on the integers $m>n+1$ weakly unimodal? Equivalently, for every $n$, does some integer $m_0\\ge n+2$ make the sequence nondecreasing for $n+2\\le m\\le m_0$ and nonincreasing for $m\\ge m_0$?",
+      "title": "Erdős’s question on unimodality of the one-divisor interval density"
+    },
+    "zh": {
+      "contribution": "形式化将上端点从下端点加二处起算，询问密度能否先单调不减再单调不增，并要求两段都包含同一个峰值位置。",
+      "credit": "保罗·厄尔德什于一九七九年提出问题。热拉尔·特南鲍姆于二〇一三年记载其仍然开放。斯泰恩·坎比于二〇二五年给出否证。Trureturing 形式化了下端点为二时的严格谷值反例。",
+      "motivation": "厄尔德什考察固定下端点并逐步增大上端点时，恰有一个正约数落在开区间内的正整数的自然密度如何变化。",
+      "statement": "对每个 $n\\in\\mathbb N$，数列 $m\\mapsto\\varepsilon_1(n,m)$ 在整数 $m>n+1$ 上是否弱单峰？等价地，对每个 $n$，是否存在整数 $m_0\\ge n+2$，使数列在 $n+2\\le m\\le m_0$ 上单调不减，在 $m\\ge m_0$ 上单调不增？",
+      "title": "厄尔德什关于区间内恰有一个约数的自然密度的单峰性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-164946-B15B-ErdosOneDivisorIntervalDensityUnimodality",
+  "review_scope": {
+    "boundary_cases": "The first allowed upper endpoint is the lower endpoint plus two, which leaves a single eligible divisor. The first index and the mode can coincide. An empty interval in the auxiliary density definition gives an empty event and density zero.",
+    "correspondence": {
+      "conclusion": "For each lower endpoint the positive proposition asks for a mode in the allowed tail with nondecrease up to and including it and nonincrease from and including it.",
+      "correspondence": "The positive prefix from one through the cutoff and the Lean prefix from zero through its predecessor differ in at most one counted member. Their limiting proportions agree. The two endpoints of the divisor test and the allowed upper endpoint tail agree directly.",
+      "definitions": "Lean expresses unique divisibility in the open interval, a real limit of normalized counts, and the choice of the existing density. Weak unimodality uses two weak inequalities through a common natural-number mode.",
+      "hypotheses": "The lower endpoint varies over the natural numbers. The upper endpoint varies over integers greater than the lower endpoint plus one. Both bounds on the eligible divisor are strict.",
+      "reviewer": "site-review-P9jYWoMA8jLYSiIKfU1xFaMq846vxtsv4V-QAAoWWEU",
+      "scope": "The manuscript formalizes Erdős’s unimodality suggestion. His next sentence asks where the density attains its maximum, a separate question about the location of the global maximum.",
+      "source_statement": "Paul Erdős introduced the density of integers with precisely one divisor strictly between the endpoints and asked about unimodality on the integer tail in the 1979 Astérisque article, printed page seventy-eight, PDF page seven."
+    },
+    "dependencies": "The target uses Mathlib for natural-number divisibility, real limits, finite counts and classical choice. A positive common multiple of the eligible divisors is a period, so the limit selected by the density function exists and is unique.",
+    "domains": "The endpoints, tested integers, divisors and mode indices in Lean are natural numbers. Strict comparison with a natural lower endpoint forces each eligible divisor to be positive. Densities and their limits are real numbers.",
+    "nonvacuity": "Each allowed tail has a first index and contains arbitrarily large natural indices. At the first index the event consists of multiples of the single eligible divisor and therefore has positive density.",
+    "preparer": "site-publication-120f3fa0b22bdb28d3e2e83ea6287156e9417806",
+    "reviewer": "site-review-P9jYWoMA8jLYSiIKfU1xFaMq846vxtsv4V-QAAoWWEU",
+    "source_sha256": "726fe49be69349cb06449d7d8804ee7f2ee775389a4a252f178657a043d79201",
+    "target_digest": "3bbd8d28ad05d001a886bf372a9e96ee027791360e67501b47110b75605a3a2b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Astérisque 61, printed page seventy-eight, the question about unimodality as the upper endpoint increases.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in 1979. Gérald Tenenbaum recorded its open status in 2013. Stijn Cambie disproved the conjecture in 2025. Trureturing formalized a counterexample with lower endpoint two.",
+    "revision": "120f3fa0b22bdb28d3e2e83ea6287156e9417806",
+    "sha256": "726fe49be69349cb06449d7d8804ee7f2ee775389a4a252f178657a043d79201"
+  },
+  "source_digest": "726fe49be69349cb06449d7d8804ee7f2ee775389a4a252f178657a043d79201",
+  "sources": {
+    "README.md": {
+      "sha256": "726fe49be69349cb06449d7d8804ee7f2ee775389a4a252f178657a043d79201"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\n/-- Natural density through the proportions in `[0, N)`. -/\ndef erdos1979HasDensity (A : Set ℕ) (delta : ℝ) : Prop := by\n  classical\n  exact Tendsto\n    (fun (N : ℕ) => (((Finset.range N).filter fun k => k ∈ A).card : ℝ) / (N : ℝ))\n    atTop (nhds delta)\n\n/-- The open interval `(n, m)` contains exactly one divisor of `N`. -/\ndef erdos1979ExactlyOneDivisorIn (n m N : ℕ) : Prop :=\n  ∃! d, n < d ∧ d < m ∧ d ∣ N\n\n/-- The one-divisor density. The divisor condition is periodic, so the density exists. -/\nnoncomputable def erdos1979OneDivisorDensity (n m : ℕ) : ℝ :=\n  if h : ∃ delta, erdos1979HasDensity {N | erdos1979ExactlyOneDivisorIn n m N} delta then\n    h.choose\n  else 0\n\n/-- Weak unimodality from `lo`, with both monotone pieces including the mode. -/\ndef erdos1979UnimodalFrom (f : ℕ → ℝ) (lo : ℕ) : Prop :=\n  ∃ m0, lo ≤ m0 ∧\n    (∀ a b, lo ≤ a → a ≤ b → b ≤ m0 → f a ≤ f b) ∧\n    (∀ a b, m0 ≤ a → a ≤ b → f b ≤ f a)\n\n/-- Erdős's 1979 unimodality suggestion for the open interval. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, erdos1979UnimodalFrom (fun m => erdos1979OneDivisorDensity n m) (n + 2)\n",
+    "state": "preparing",
+    "target_digest": "3bbd8d28ad05d001a886bf372a9e96ee027791360e67501b47110b75605a3a2b"
+  },
+  "target_id": "proposition"
+}
