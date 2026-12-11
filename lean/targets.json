@@ -24,6 +24,30 @@
           "value": "这个问题询问，逐步提高约数区间的上端点时，恰有一个约数落在区间内的整数所占比例是否总是先单调不减，再单调不增。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed upper endpoint is the lower endpoint plus two, which leaves a single eligible divisor. The first index and the mode can coincide. An empty interval in the auxiliary density definition gives an empty event and density zero.",
+        "correspondence": {
+          "conclusion": "For each lower endpoint the positive proposition asks for a mode in the allowed tail with nondecrease up to and including it and nonincrease from and including it.",
+          "correspondence": "The positive prefix from one through the cutoff and the Lean prefix from zero through its predecessor differ in at most one counted member. Their limiting proportions agree. The two endpoints of the divisor test and the allowed upper endpoint tail agree directly.",
+          "definitions": "Lean expresses unique divisibility in the open interval, a real limit of normalized counts, and the choice of the existing density. Weak unimodality uses two weak inequalities through a common natural-number mode.",
+          "hypotheses": "The lower endpoint varies over the natural numbers. The upper endpoint varies over integers greater than the lower endpoint plus one. Both bounds on the eligible divisor are strict.",
+          "reviewer": "site-review-P9jYWoMA8jLYSiIKfU1xFaMq846vxtsv4V-QAAoWWEU",
+          "scope": "The manuscript formalizes Erdős’s unimodality suggestion. His next sentence asks where the density attains its maximum, a separate question about the location of the global maximum.",
+          "source_statement": "Paul Erdős introduced the density of integers with precisely one divisor strictly between the endpoints and asked about unimodality on the integer tail in the 1979 Astérisque article, printed page seventy-eight, PDF page seven."
+        },
+        "dependencies": "The target uses Mathlib for natural-number divisibility, real limits, finite counts and classical choice. A positive common multiple of the eligible divisors is a period, so the limit selected by the density function exists and is unique.",
+        "domains": "The endpoints, tested integers, divisors and mode indices in Lean are natural numbers. Strict comparison with a natural lower endpoint forces each eligible divisor to be positive. Densities and their limits are real numbers.",
+        "evidence": {
+          "audit_sha256": "35c215c2d0f34fec652fc7edc9d5520e255a4b5dccd8cbdc31e04f0f84d7e52d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2dc2ea1d7f6d93cf9931b5e420ba452642702bdcc26b7d482ebae0f19949aed4"
+        },
+        "nonvacuity": "Each allowed tail has a first index and contains arbitrarily large natural indices. At the first index the event consists of multiples of the single eligible divisor and therefore has positive density.",
+        "preparer": "site-publication-120f3fa0b22bdb28d3e2e83ea6287156e9417806",
+        "reviewer": "site-review-P9jYWoMA8jLYSiIKfU1xFaMq846vxtsv4V-QAAoWWEU",
+        "source_sha256": "726fe49be69349cb06449d7d8804ee7f2ee775389a4a252f178657a043d79201",
+        "target_digest": "3bbd8d28ad05d001a886bf372a9e96ee027791360e67501b47110b75605a3a2b"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "120f3fa0b22bdb28d3e2e83ea6287156e9417806",
         "sha256": "726fe49be69349cb06449d7d8804ee7f2ee775389a4a252f178657a043d79201"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3bbd8d28ad05d001a886bf372a9e96ee027791360e67501b47110b75605a3a2b"
     }
   }
